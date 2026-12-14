@@ -1,0 +1,81 @@
+/* Culori */
+:root {
+  --bg: #f3f6fb;
+  --card: #ffffff;
+  --text: #172033;
+  --muted: #56627a;
+  --brand: #3346d3;
+  --accent: #ffc83d;
+  --line: #dbe2ee;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101523;
+    --card: #1a2134;
+    --text: #edf1fa;
+    --muted: #adb8d0;
+    --brand: #9aa8ff;
+    --line: #2d3853;
+    color-scheme: dark;
+  }
+}
+
+/* General */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+body { font-family: "Segoe UI", Arial, sans-serif; line-height: 1.6; background: var(--bg); color: var(--text); }
+a { color: var(--brand); }
+
+/* Antet si meniu */
+.top { position: sticky; top: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 6%; background: var(--card); border-bottom: 1px solid var(--line); }
+.logo { font-size: 1.5rem; font-weight: 800; line-height: 1.1; text-decoration: none; }
+.logo small { display: block; font-size: 0.8rem; font-weight: 400; color: var(--muted); }
+nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+nav a { color: var(--text); text-decoration: none; }
+nav a:hover { color: var(--brand); text-decoration: underline; }
+
+/* Introducere */
+.hero { padding: 80px 6%; background: linear-gradient(120deg, #172033, #3346d3); color: #ffffff; }
+.hero h1 { max-width: 18ch; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.1; }
+.hero p { max-width: 60ch; margin: 18px 0 28px; }
+.btn { display: inline-block; padding: 12px 26px; border-radius: 8px; background: var(--accent); color: #172033; font-weight: 700; text-decoration: none; }
+.btn:hover { background: #ffffff; }
+
+/* Sectiuni si carduri */
+.section { padding: 64px 6% 0; }
+.section h2 { font-size: 2rem; }
+.note { color: var(--muted); margin-bottom: 24px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.card { display: flex; flex-direction: column; gap: 12px; padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; transition: transform 0.2s, border-color 0.2s; }
+.card:hover { transform: translateY(-4px); border-color: var(--brand); }
+.card h3 { font-size: 1.2rem; line-height: 1.3; }
+.level { align-self: flex-start; padding: 2px 12px; border-radius: 20px; background: var(--accent); color: #172033; font-size: 0.85rem; font-weight: 700; }
+.skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; list-style: none; }
+.skills li { padding: 2px 10px; border: 1px solid var(--line); border-radius: 6px; font-size: 0.85rem; }
+.domain { margin-top: auto; color: var(--brand); font-weight: 700; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 28px; }
+
+/* Subsol */
+footer { margin-top: 64px; padding: 32px 6%; background: #172033; color: #ffffff; }
+footer a { color: var(--accent); }
+
+/* Ecrane inguste */
+@media (max-width: 700px) {
+  html { scroll-padding-top: 170px; }
+  .top { flex-direction: column; align-items: flex-start; }
+  .hero { padding: 48px 6%; }
+  .grid { grid-template-columns: 1fr; }
+}
+
+/* Test IT */
+#quiz { max-width: 760px; }
+.question { margin-bottom: 16px; padding: 16px 20px; background: var(--card); border: 2px solid var(--line); border-radius: 12px; }
+.question legend { padding: 0 6px; font-weight: 700; }
+.question label { display: block; padding: 4px 0; cursor: pointer; }
+.question.ok { border-color: #1f9d55; }
+.question.ok::after { content: "✔ Corect"; color: #1f9d55; font-weight: 700; }
+.question.gresit { border-color: #d64545; }
+.question.gresit::after { content: "✘ Greșit"; color: #d64545; font-weight: 700; }
+button.btn { margin: 0 8px 8px 0; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+#result { margin-top: 12px; font-size: 1.3rem; font-weight: 700; }
